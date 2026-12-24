@@ -13,7 +13,9 @@ dA/dbias 不受其控制。op 定义另有内部可选 string 属性 `model_layo
 A2/A3 使用现有 outputTokenMajor：token-major 地址为 `(b*T+t)*H+h`，
 head-major 地址为 `(b*H+h)*T+t`。dg 按 D=128 展开，db 为标量。
 token-major 行间跳过 H-1 个 head；head-major 行间无间隔。
-db 的 UB 每行保持 32 字节对齐，用已有 DataCopyPad 写回，无额外 Cast/Transpose。
+db 写出按 gateOutputTokenMajor 选择。跨头写出时，每行在 UB 中按 32 字节对齐。
+同一头的 token 连续时，向独立输出槽写入连续的 FP32 值或转换后的 BF16 值，
+每片只发一笔 DataCopyPad，字节数为有效行数乘以 db 元素大小。
 
 A5 的 GatePost 和 dBeta 写回复用 FinalizeOutputOffset，并按布局标记选择 GM stride。
 总接口内部将同一公开 layout 传给 `output_layout` 与 `model_layout`：
@@ -42,8 +44,9 @@ A5 的 GatePost 和 dBeta 写回复用 FinalizeOutputOffset，并按布局标记
 ## Gradient dtype writeback
 
 All gate arithmetic, chunk partials and parameter reductions remain FP32.
-The A2/A3 final gate stage casts dg with CAST_RINT into the retired raw-gate
-input slot before DMA, then waits for MTE3 before that slot is reused by MTE2.
+The A2/A3 final gate stage writes FP32 dg directly or uses CAST_RINT to pack
+BF16 dg after reduction. MTE3 completion protects each output slot before its
+next vector write and both slots at the band boundary.
 The A5 gate stage uses its retired raw-gate tile at UB[176,208) KiB for the
 BF16 result; the existing stage7 MTE3-to-MTE2 event protects its lifetime.
 No UB allocation or workspace size changes are needed.
@@ -66,10 +69,22 @@ Finalize 的 raw_g/beta 支持 BF16/FP32，dg/dbeta 跟随对应输入；A_log/d
 固定 FP32。FP32 累计量 gk、d_aqk、dq_raw、归约 workspace 不变，独立 Finalize 的
 output_layout 仍控制五个逐 token 梯度。
 
-A2/A3 Stage11 将 BF16 raw_g 读入既有 raw 槽，在每个 tile 的临时区尚未使用时扩展为
-FP32（compact 使用 [184,192) KiB product 区，其他路径使用 [128,136) KiB q 区），
-再复制回 raw 槽，避免重叠 Cast；A_log 和 dt_bias 直接按 FP32 读取。双缓冲事件继续保护
-MTE2/V/MTE3 生命周期。A5 在 Stage11 VF 加载 BF16 寄存器后转换 FP32，沿用原有 FP32
+A2/A3 的 S7 与 S11 适用于归一化开关、满块、尾块和四组公开的 gate 输入类型。
+S7 中 qPos 覆盖后续计算会读取的全部有效行。只有中间结果采集会导出补齐区，
+因此只在采集模式清零整带。S11 尾片仍按 active 计算、补零和回写。
+
+S11 维持两槽复用。Host 保证 raw_g 和 dg 同型，beta 与 db 的类型单独处理。
+
+- 五平面输入槽在 BF16 路径直接把 raw_g 升精度到独立输出槽。原输入平面暂存
+  FP32 门控结果。参数归约完成后，独立输出槽改放 BF16 dg，MTE2 可回填输入。
+- 关闭归一化的满块第一带采用四平面紧凑布局。两片各 16 行，无需在带内回填。
+  逆向扫描使用 key 作临时区，完成后将 BF16 raw_g 升精度到已经用完的 left，
+  最后用 left 存放打包的 dg。FP32 raw_g 在两种布局中均直接读取。
+- 归一化满块第二带的 8 行分片可提前算首片门控系数。其余分片在逆向扫描后计算。
+  只有采集模式仍需在释放输入前等本片 MTE3。常规路径保留输出槽复用前等待，
+  并在每带结束时等待两个槽的写出完成。片上空间和 workspace 大小不变。
+
+A5 在 Stage11 VF 加载 BF16 寄存器后转换 FP32，沿用原有 FP32
 链式求导；BF16 全掩码覆盖全部 128 个元素，不能复用只覆盖一半 lane 的 FP32 掩码。
 Stage12 的参数跨 chunk 归约及写回均保持 FP32。
 
