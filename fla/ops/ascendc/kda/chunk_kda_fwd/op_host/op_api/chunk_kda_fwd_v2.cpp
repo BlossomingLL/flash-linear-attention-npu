@@ -13,6 +13,7 @@
 #include "../../../chunk_kda_fwd_prepare/op_host/op_api/chunk_kda_fwd_prepare.h"
 #include "../../../chunk_kda_fwd_finalize/op_host/op_api/chunk_kda_fwd_finalize.h"
 #include "../../../../gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/op_api/chunk_fwd_h.h"
+#include "../../../../gdn/chunk_gdn_fwd/chunk_gated_delta_rule_fwd_h/op_host/op_api/chunk_gated_delta_rule_fwd_h.h"
 
 #include <initializer_list>
 
@@ -275,10 +276,30 @@ aclnnStatus KdaFwdV2(const KdaFwdV2Args &args, aclOpExecutor *executor)
         return ACLNN_ERR_INNER_NULLPTR;
     }
 
-    const auto fwdHResult = l0op::ChunkFwdH(
-        kgHead, wHead, uHead, nullptr, gkHead, args.initialState, args.cuSeqlens, args.chunkIndices,
-        outputFinalState, chunkSize, true, args.useExp2, args.stateVFirst, hCompute,
-        vNewCompute, outputFinalState ? args.finalStateOut : nullptr, executor);
+    // KDA's prepared path supplies a full FP32 gk tensor.  The legacy
+    // GatedDeltaRuleFwdH kernel has the same recurrence and output bit pattern
+    // for this mode, while retaining a shorter AIC/AIV schedule.  Use it for
+    // the common exp2, state-last path.  The newer ChunkFwdH remains the
+    // fallback for state_v_first and non-exp2 modes.
+    // The legacy schedule is beneficial for the common <=16-value-head path.
+    // A3 measurements show that its 32-head tiling and highly fragmented
+    // varlen schedule are slower, so keep the custom A/B/D/E kernel there.
+    const bool legacyHeadSchedule =
+        args.valueHeads <= 8 ||
+        (args.valueHeads == 16 && args.cuSeqlens == nullptr && args.seqLen >= 8192);
+    const bool useLegacyGkFwdH =
+        !args.packed && !args.stateVFirst && args.useExp2 && legacyHeadSchedule;
+    const auto fwdHResult = useLegacyGkFwdH
+        ? l0op::ChunkGatedDeltaRuleFwdH(
+              kgHead, wHead, uHead, nullptr, gkHead, args.initialState,
+              args.cuSeqlens, args.chunkIndices, outputFinalState, chunkSize,
+              hCompute, vNewCompute,
+              outputFinalState ? args.finalStateOut : nullptr, executor)
+        : l0op::ChunkFwdH(
+              kgHead, wHead, uHead, nullptr, gkHead, args.initialState,
+              args.cuSeqlens, args.chunkIndices, outputFinalState, chunkSize,
+              true, args.useExp2, args.stateVFirst, hCompute, vNewCompute,
+              outputFinalState ? args.finalStateOut : nullptr, executor);
     if (!(fwdHResult[0] != nullptr && fwdHResult[1] != nullptr &&
                    (!outputFinalState || fwdHResult[2] != nullptr))) {
         OP_LOGE_FOR_INVALID_ARGUMENT_WITH_REASON(
