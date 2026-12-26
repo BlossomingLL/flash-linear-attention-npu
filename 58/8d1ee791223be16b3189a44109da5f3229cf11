@@ -1,0 +1,24 @@
+fla/ops/ascendc/kda/chunk_kda_fwd/op_host/op_api/chunk_kda_fwd_v2.cpp
+  s_571be0d2ede563::t_e065b72de395d8 16,279-283,292-302
+  s_571be0d2ede563::t_d1ae4da44b97cb 284-291
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "588d1ee791223be16b3189a44109da5f3229cf11",
+  "prompts": {},
+  "sessions": {
+    "s_571be0d2ede563": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297a7-65d0-7e83-8856-ac2107eda9fb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "linzhu <linzhu@U-F7NWJW20-0133.local>"
+    }
+  },
+  "trace_turns": {
+    "t_d1ae4da44b97cb": 9,
+    "t_e065b72de395d8": 9
+  }
+}
