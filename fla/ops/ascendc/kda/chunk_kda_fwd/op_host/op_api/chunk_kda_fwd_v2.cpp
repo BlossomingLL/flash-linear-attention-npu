@@ -284,8 +284,10 @@ aclnnStatus KdaFwdV2(const KdaFwdV2Args &args, aclOpExecutor *executor)
     // The legacy schedule is beneficial for the common <=16-value-head path.
     // A3 measurements show that its 32-head tiling and highly fragmented
     // varlen schedule are slower, so keep the custom A/B/D/E kernel there.
+    // A3 的短序列上旧调度的启动开销会抵消收益。只在已回归的长序列
+    // 区间启用，H=32 以及变长路径继续使用 A/B/D/E 内核。
     const bool legacyHeadSchedule =
-        args.valueHeads <= 8 ||
+        (args.valueHeads <= 8 && args.seqLen >= 8192) ||
         (args.valueHeads == 16 && args.cuSeqlens == nullptr && args.seqLen >= 8192);
     const bool useLegacyGkFwdH =
         !args.packed && !args.stateVFirst && args.useExp2 && legacyHeadSchedule;
