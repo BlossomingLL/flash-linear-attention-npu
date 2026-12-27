@@ -15,5 +15,13 @@ fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_gated_delta_rule_fwd_h/op_kernel/gemm/bl
       },
       "human_author": "linzhu <linzhu@U-F7NWJW20-0133.local>"
     }
+  },
+  "trace_turns": {
+    "t_27d8b94d9966fe": 1,
+    "t_654d20e5b5efd8": 1,
+    "t_acd4f85b87bf37": 11,
+    "t_d17eb06dac1d4d": 12,
+    "t_e9bb15c4639376": 11,
+    "t_f4e00a2da8f582": 11
   }
 }
