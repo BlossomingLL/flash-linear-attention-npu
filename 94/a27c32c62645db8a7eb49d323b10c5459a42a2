@@ -1,0 +1,48 @@
+fla/ops/ascendc/kda/chunk_kda_fwd/op_host/op_api/chunk_kda_fwd_v2.cpp
+  s_571be0d2ede563::t_e36c9f3730ff24 127,200-203
+  s_571be0d2ede563::t_cf934f67ae5912 123-126
+  s_571be0d2ede563::t_ca99aaac901b3e 166-167,170,173-179,229,231
+  s_571be0d2ede563::t_d3659f407ce60e 11,20,118-119,122,128-137,142,148-149,153-154,159-165,168-169,171-172,180-187,191-193,212-228,230,232-240
+  s_571be0d2ede563::t_1e305cf50edf5e 188-190
+  s_571be0d2ede563::t_af6c62435cba1a 150-152
+  s_571be0d2ede563::t_23b59982f30a0b 194-199
+  s_571be0d2ede563::t_109fa47f25a9f9 143-147,155-158
+  s_571be0d2ede563::t_1019aa1e705d42 283-294
+  s_571be0d2ede563::t_a0418a9bf9d446 120-121,204-211
+  s_571be0d2ede563::t_5c3a408b85e6bc 138-141
+  s_571be0d2ede563::t_df36d03f3db337 241
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "94a27c32c62645db8a7eb49d323b10c5459a42a2",
+  "prompts": {},
+  "sessions": {
+    "s_571be0d2ede563": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297a7-65d0-7e83-8856-ac2107eda9fb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "linzhu <linzhu@U-F7NWJW20-0133.local>"
+    }
+  },
+  "trace_turns": {
+    "t_0adcbf02e7222b": 1,
+    "t_1019aa1e705d42": 1,
+    "t_109fa47f25a9f9": 1,
+    "t_1e305cf50edf5e": 1,
+    "t_23b59982f30a0b": 1,
+    "t_4f9ec7c3cfb798": 1,
+    "t_5c3a408b85e6bc": 1,
+    "t_7b96c719be49a4": 1,
+    "t_91c5192f2eea54": 1,
+    "t_a0418a9bf9d446": 1,
+    "t_af6c62435cba1a": 1,
+    "t_bbc6a68fa7ffdd": 1,
+    "t_ca99aaac901b3e": 1,
+    "t_cf934f67ae5912": 1,
+    "t_d3659f407ce60e": 1,
+    "t_e36c9f3730ff24": 1
+  }
+}
