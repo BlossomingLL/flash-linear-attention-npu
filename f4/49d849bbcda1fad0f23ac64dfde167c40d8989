@@ -1,0 +1,24 @@
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h_policy.h
+  s_571be0d2ede563::t_bb7a9976223e02 53-54,179
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h_struct.h
+  s_571be0d2ede563::t_bb7a9976223e02 23,55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "f449d849bbcda1fad0f23ac64dfde167c40d8989",
+  "prompts": {},
+  "sessions": {
+    "s_571be0d2ede563": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297a7-65d0-7e83-8856-ac2107eda9fb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "linzhu <linzhu@U-F7NWJW20-0133.local>"
+    }
+  },
+  "trace_turns": {
+    "t_bb7a9976223e02": 30
+  }
+}
