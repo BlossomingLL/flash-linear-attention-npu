@@ -1,0 +1,29 @@
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling_processor.h
+  s_571be0d2ede563::t_53f334df3586df 104-109,115-118
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/op_api/chunk_fwd_h.cpp
+  s_571be0d2ede563::t_53f334df3586df 130-131,133-134
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp
+  s_571be0d2ede563::t_53f334df3586df 186-187,190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "3b8d4ab49b00bbc73fe23256fa59f1556486d1d6",
+  "prompts": {},
+  "sessions": {
+    "s_571be0d2ede563": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297a7-65d0-7e83-8856-ac2107eda9fb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "linzhu <linzhu@U-F7NWJW20-0133.local>"
+    }
+  },
+  "trace_turns": {
+    "t_40b6c1075fe307": 1,
+    "t_53f334df3586df": 30,
+    "t_6aa17d3356c0a9": 30,
+    "t_e1e908db296a68": 30
+  }
+}
