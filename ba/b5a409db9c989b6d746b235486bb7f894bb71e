@@ -1,0 +1,166 @@
+ci/publish/check_daily_archive.py
+  s_571be0d2ede563::t_2be46e3efe51c7 1-164
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.h
+  s_571be0d2ede563::t_2be46e3efe51c7 50-51
+.github/workflows/Nightly-CI-Version-pipeline_fla.yml
+  s_571be0d2ede563::t_2be46e3efe51c7 6
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_utils.h
+  s_571be0d2ede563::t_2be46e3efe51c7 1191-1194,1816,1821
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/README.md
+  s_571be0d2ede563::t_2be46e3efe51c7 52,66-67,75-76
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_vec.h
+  s_571be0d2ede563::t_ad1adb844cd1c0 753-757,896-898,908,964,966-969,993,1070-1073
+  s_571be0d2ede563::t_2be46e3efe51c7 19-59,61-62,65-72,153-163,182-192,280-298,451-452,478-574,606,660-661,716-718,742-747,795-802,807,834-841,843-847,864-865,881-887,1092-1145,1150-1158,1181-1185,1264-1267
+  s_571be0d2ede563::t_93520e89659547 576-578,607-616,820-822
+  s_571be0d2ede563::t_859a31c77cfc96 575
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/docs/design.md
+  s_571be0d2ede563::t_2be46e3efe51c7 34-37,91-95,327-332,347-348,362-363,372-376,378-382,384-385,394-510
+ci/run_checks.sh
+  s_571be0d2ede563::t_2be46e3efe51c7 656-659,666-667
+torch_custom/fla_npu/fla_npu/ops/ascendc/_stable.py
+  s_571be0d2ede563::t_2be46e3efe51c7 730,740
+ci/publish/tests/test_nightly_cann.py
+  s_571be0d2ede563::t_2be46e3efe51c7 1-250
+ci/publish/tests/test_build_wheels.py
+  s_571be0d2ede563::t_2be46e3efe51c7 27-49,91-94,328-342,344,346-360,363,368
+docs/repository-rules.md
+  s_571be0d2ede563::t_2be46e3efe51c7 104
+fla/ops/ascendc/kda/kda_recoverssm_commit_compact_fused/op_host/kda_recoverssm_commit_compact_fused_tiling.cpp
+  s_571be0d2ede563::t_2be46e3efe51c7 23
+ci/publish/build_wheels.py
+  s_571be0d2ede563::t_2be46e3efe51c7 17,20-28,86,187,251,271
+ci/publish/pipeline.py
+  s_571be0d2ede563::t_2be46e3efe51c7 1,15,37-41,50-53,57-59,62-63,66-71,74-77,88,92,101-109,111,113-140,142-144,151-156,158-160
+ci/publish/package_plan.py
+  s_571be0d2ede563::t_2be46e3efe51c7 16,23,195
+ci/publish/run_regression.sh
+  s_571be0d2ede563::t_2be46e3efe51c7 61,67-69,72-73,76-78
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/docs/api.md
+  s_571be0d2ede563::t_2be46e3efe51c7 68
+fla/ops/ascendc/kda/kda_recoverssm_commit_compact_fused/op_host/kda_recoverssm_commit_compact_fused_def.cpp
+  s_571be0d2ede563::t_2be46e3efe51c7 25
+torch_custom/fla_npu/csrc/src/stable_ops.cpp
+  s_571be0d2ede563::t_2be46e3efe51c7 104-105
+ci/publish/finalize_daily.py
+  s_571be0d2ede563::t_2be46e3efe51c7 1-93
+fla/ops/ascendc/kda/kda_recoverssm_commit_compact_fused/op_kernel/arch22/kda_recoverssm_commit_compact_fused.h
+  s_571be0d2ede563::t_2be46e3efe51c7 34-35,58,362,376-377,380,383-384,1180
+fla/ops/ascendc/gdn/recurrent_gdn/recurrent_gated_delta_rule/op_host/recurrent_gated_delta_rule_tiling.cpp
+  s_571be0d2ede563::t_2be46e3efe51c7 479-484,499,507-535,538
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h_policy.h
+  s_571be0d2ede563::t_2be46e3efe51c7 29-30,32-33,187-189
+fla/ops/ascendc/gdn/recurrent_gdn/recurrent_gated_delta_rule/op_kernel/arch92/recurrent_gated_delta_rule.h
+  s_571be0d2ede563::t_2be46e3efe51c7 23,26,42,45-48,53-54,67-70,78-81,83-92,121,125-126,129,133,138-139,142-144,162,168,174,180,186,188-198,200-337,340-416,422,445-448,453-470,481,484,529,533,565-568,600,602-610,613-614,620,625-628,630,639-643,646-647,649-657,668,670-675,681,683-684,686-695,705,707,712-716,721-724,734-736,738-741,756,758-762,767,774-775,777-779,786,793,804,808-809,811-813,819,821,823-826,832,835-836,839-846,848-893,896-897,899-904,908,912-913,915-918,925,927,938,944-945,948-951,959-969,971-991,993,995,998-1002,1004-1050,1053-1054,1057-1064,1066-1080,1084,1090,1112,1122-1125,1128-1133,1144,1147
+tests/atk/kda_recoverssm_commit_compact_fused/executor_kda_recoverssm_commit_compact_fused.py
+  s_571be0d2ede563::t_2be46e3efe51c7 34-35,59,61,75-76,81-82,185,273
+fla/ops/ascendc/kda/kda_recoverssm_commit_compact_fused/op_kernel/kda_recoverssm_commit_compact_fused_tiling.h
+  s_571be0d2ede563::t_2be46e3efe51c7 83
+tests/atk/kda_recoverssm_commit_compact_fused/README.md
+  s_571be0d2ede563::t_2be46e3efe51c7 38,47
+.github/workflows/build-regression.yml
+  s_571be0d2ede563::t_2be46e3efe51c7 78-81,84-87,90-107,129-188
+ci/publish/obs_publish.py
+  s_571be0d2ede563::t_2be46e3efe51c7 45,49
+ci/publish/prepare_runner.sh
+  s_571be0d2ede563::t_2be46e3efe51c7 2,50-51,70
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_cp.h
+  s_571be0d2ede563::t_2be46e3efe51c7 1-551
+.github/workflows/check-daily-archive.yml
+  s_571be0d2ede563::t_2be46e3efe51c7 1-50
+fla/ops/ascendc/kda/kda_recoverssm_commit_compact_fused/op_kernel/kda_recoverssm_commit_compact_fused.cpp
+  s_571be0d2ede563::t_2be46e3efe51c7 19,34
+tests/atk/chunk_fwd_h/atk_chunk_fwd_h.json
+  s_571be0d2ede563::t_2be46e3efe51c7 52801-66000
+fla/ops/ascendc/gdn/recurrent_gdn/recurrent_gated_delta_rule/docs/design.md
+  s_571be0d2ede563::t_2be46e3efe51c7 96-99,103-123,125-142
+ci/publish/nightly_cann.py
+  s_571be0d2ede563::t_2be46e3efe51c7 1-181
+fla/ops/ascendc/kda/kda_recoverssm_commit_compact_fused/op_kernel/arch35/kda_recoverssm_commit_compact_fused.h
+  s_571be0d2ede563::t_2be46e3efe51c7 140-141,152,305,320-321,324,327-328,842
+.github/workflows/ci.yml
+  s_571be0d2ede563::t_2be46e3efe51c7 489
+.github/pull_request_template.md
+  s_571be0d2ede563::t_2be46e3efe51c7 16
+ci/publish/daily_steps.py
+  s_571be0d2ede563::t_2be46e3efe51c7 1-77
+ci/publish/tests/test_package_plan.py
+  s_571be0d2ede563::t_2be46e3efe51c7 24-25,31-32,41,47-49,52,54
+ci/publish/build_env.py
+  s_571be0d2ede563::t_2be46e3efe51c7 55-58,62,65-79,89,130,135-136,138-139,163-164,168,182,308
+ci/publish/tests/test_regression.py
+  s_571be0d2ede563::t_2be46e3efe51c7 22,35-36,92-101,136-150,152-154,158-162,164-168,175-179,183-185,187,190
+docs/Daily和Release包发布与安装说明.md
+  s_571be0d2ede563::t_2be46e3efe51c7 3,7-12,14,22-28,30-34,38-55,86,90,93,96-98,101,103,105,110,115,117,119,124,129,132-134,137,140,176-177,179-180,187
+ci/publish/upload_plan.py
+  s_571be0d2ede563::t_2be46e3efe51c7 1,4-5,8-12,15-20,23-24,30-31,33,37-55,57-62,64-65,67-69,82-103,105-106,109,111-125
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h.cpp
+  s_571be0d2ede563::t_2be46e3efe51c7 20-22,55,58-65,103-116,121,170-173,177
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h_struct.h
+  s_571be0d2ede563::t_2be46e3efe51c7 63-64
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_cp_mixed_vec.h
+  s_571be0d2ede563::t_2be46e3efe51c7 1-266
+ci/publish/wheel_contract.py
+  s_571be0d2ede563::t_2be46e3efe51c7 23-29,152-155,157-158
+ci/publish/install_wheel.sh
+  s_571be0d2ede563::t_2be46e3efe51c7 9-10,12-14
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling_processor.h
+  s_571be0d2ede563::t_2be46e3efe51c7 35-47,75-78,87,123,131-139,142-144,146,166-177,193,195,199-270
+  s_571be0d2ede563::t_ad1adb844cd1c0 65-68
+  s_571be0d2ede563::t_db0e8c1d79f2ed 113-115,124-126,140-141
+tests/atk/chunk_fwd_h/README.md
+  s_571be0d2ede563::t_2be46e3efe51c7 42,48-54
+tests/atk/chunk_fwd_h/gen_chunk_fwd_h.py
+  s_571be0d2ede563::t_2be46e3efe51c7 610-682,975-976
+torch_custom/fla_npu/csrc/src/stable_kda_recoverssm_commit_compact_fused.cpp
+  s_571be0d2ede563::t_2be46e3efe51c7 58-59,158-159,166,174-175,182-183,191
+fla/ops/ascendc/gdn/chunk_gdn_bwd/chunk_gdn_bwd_intra/op_kernel/chunk_gdn_bwd_intra_cube.h
+  s_571be0d2ede563::t_2be46e3efe51c7 236
+ci/publish/README.md
+  s_571be0d2ede563::t_2be46e3efe51c7 5,17,25,44-72,82-83,93-97
+fla/ops/ascendc/kda/kda_recoverssm_commit_compact_fused/docs/api.md
+  s_571be0d2ede563::t_2be46e3efe51c7 20,40,60,76,78,84,98,104,116,125
+ci/publish/Dockerfile.nightly
+  s_571be0d2ede563::t_2be46e3efe51c7 1-29
+fla/ops/ascendc/kda/kda_recoverssm_commit_compact_fused/op_host/kda_recoverssm_commit_compact_fused_common.h
+  s_571be0d2ede563::t_2be46e3efe51c7 20
+fla/ops/ascendc/kda/kda_recoverssm_commit_compact_fused/docs/design.md
+  s_571be0d2ede563::t_2be46e3efe51c7 18,209
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp
+  s_571be0d2ede563::t_ccab3124748846 188-200
+  s_571be0d2ede563::t_2be46e3efe51c7 185-186,244-245,247-248,254-256,265-267,271-277,279-292,317-318
+  s_571be0d2ede563::t_5605cccdede1e6 187
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h_tiling_key.h
+  s_571be0d2ede563::t_2be46e3efe51c7 29,43,68-80,82-83,88
+ci/tests/test_workflow_result_presentation.py
+  s_571be0d2ede563::t_2be46e3efe51c7 886,889,1424-1438
+  s_571be0d2ede563::t_7e8cdf0b5372cc 1439
+ci/publish/tests/test_package_workflow.py
+  s_571be0d2ede563::t_2be46e3efe51c7 14,19,35,40-41,43-44,49,99-104,120,135-152,158-183,196-197,200,205-206,209-212,217-218,220,223-224,230-238,240,247-250,254,258-263,268-277,282-288,291-300,304-316,318,328,352,355-416,420,435,438-439,447-455,479,490-512,580-583,591-595,599-601,608,614,619-620,624-699,701-704,706-876,888,892-893,903,909,916
+fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_cube.h
+  s_571be0d2ede563::t_2be46e3efe51c7 30,83-150,346-348
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "bab5a409db9c989b6d746b235486bb7f894bb71e",
+  "prompts": {},
+  "sessions": {
+    "s_571be0d2ede563": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297a7-65d0-7e83-8856-ac2107eda9fb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "linzhu <linzhu@U-F7NWJW20-0133.local>"
+    }
+  },
+  "trace_turns": {
+    "t_2be46e3efe51c7": 32,
+    "t_4c782be34bccdf": 32,
+    "t_93520e89659547": 32,
+    "t_a2d7a1af4341cc": 32,
+    "t_ad1adb844cd1c0": 32,
+    "t_ccab3124748846": 32,
+    "t_db0e8c1d79f2ed": 32
+  }
+}
